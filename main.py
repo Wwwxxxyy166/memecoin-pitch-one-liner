@@ -1,22 +1,21 @@
-"""Entry for make.fun bounty "One-Line Memecoin Pitch".
+"""One-line entry for the "One-Line Memecoin Pitch" bounty on make.fun.
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+Writes the single approved pitch line to /output/entry.txt.
 """
 
-import os
+from pathlib import Path
 
 LINE = "Meet $NAP: the coin for people who bought the top, napped through the dip, and woke up rich in spirit."
 
+# The output path is fixed by the make.fun one-liner format, so the
+# directory is created here rather than taken from any argument.
+OUTPUT_PATH = Path("/output/entry.txt")
+
 
 def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 102 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # Write exactly the line, with no trailing newline.
+    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
